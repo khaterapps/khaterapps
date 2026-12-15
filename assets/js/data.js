@@ -65,6 +65,31 @@ var APPS = [
         src: "assets/img/calc-splash.jpg",
         alt: "شاشة البداية في تطبيق Omar Calculator",
         caption: "شاشة البداية"
+      },
+      {
+        src: "assets/img/calc-main.jpg",
+        alt: "شاشة الحاسبة وعليها عملية 1250 × 3.5 = 4,375",
+        caption: "الحاسبة"
+      },
+      {
+        src: "assets/img/calc-converter.jpg",
+        alt: "محول الوحدات، تحويل 38 مئوية إلى فهرنهايت",
+        caption: "محول الوحدات"
+      },
+      {
+        src: "assets/img/calc-tools.jpg",
+        alt: "حاسبة الخصومات ونسبة الربح ومؤشر كتلة الجسم",
+        caption: "الخصومات والأرباح"
+      },
+      {
+        src: "assets/img/calc-history.jpg",
+        alt: "سجل العمليات الحسابية في التطبيق",
+        caption: "سجل العمليات"
+      },
+      {
+        src: "assets/img/calc-settings.jpg",
+        alt: "شاشة الإعدادات في تطبيق Omar Calculator",
+        caption: "الإعدادات"
       }
     ]
   }
