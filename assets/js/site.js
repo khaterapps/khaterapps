@@ -1,0 +1,343 @@
+/* ==========================================================================
+   Khaterapps — page rendering
+   Each page is a small shell: <body data-page="home|app" data-app="<id>">
+   The header, the app list, the app page, the feedback form and the footer
+   are all built here from assets/js/data.js.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var ICON = {
+    download:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>',
+    back:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
+    down:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+    info:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>',
+    mail:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>',
+    check:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>'
+  };
+
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function appById(id) {
+    for (var i = 0; i < APPS.length; i++) {
+      if (APPS[i].id === id) return APPS[i];
+    }
+    return null;
+  }
+
+  /* ---------- shared blocks ---------------------------------------------- */
+
+  function header() {
+    return [
+      '<header class="site-header">',
+      '  <div class="wrap">',
+      '    <a class="brand" href="index.html">',
+      '      <img src="assets/img/logo.png" alt="">',
+      '      <span class="brand-name">' + esc(SITE.name) + "</span>",
+      "    </a>",
+      '    <nav class="nav">',
+      '      <a href="index.html#apps">التطبيقات</a>',
+      '      <a href="index.html#about">عن الموقع</a>',
+      "    </nav>",
+      "  </div>",
+      "</header>"
+    ].join("\n");
+  }
+
+  function footer() {
+    return [
+      '<footer class="site-footer">',
+      '  <div class="wrap">',
+      '    <div class="foot-brand">',
+      '      <img src="assets/img/logo-96.png" alt="">',
+      "      <span><b>" + esc(SITE.name) + "</b> · " + esc(SITE.owner) + "</span>",
+      "    </div>",
+      '    <div class="foot-links">',
+      '      <a href="' + esc(SITE.tiktok) + '" target="_blank" rel="noopener">' + esc(SITE.tiktokLabel) + "</a>",
+      "      <span>© " + esc(SITE.year) + "</span>",
+      "    </div>",
+      "  </div>",
+      "</footer>"
+    ].join("\n");
+  }
+
+  function phoneShot(shot, app) {
+    return [
+      '<figure class="shot">',
+      '  <div class="phone">',
+      '    <span class="notch"></span>',
+      '    <img src="' + esc(shot.src) + '" alt="' + esc(shot.alt || app.name) + '" loading="lazy">',
+      "  </div>",
+      shot.caption ? "<figcaption>" + esc(shot.caption) + "</figcaption>" : "",
+      "</figure>"
+    ].join("\n");
+  }
+
+  /* ---------- home -------------------------------------------------------- */
+
+  function appRow(app) {
+    return [
+      '<article class="app-row">',
+      '  <div class="app-row-main">',
+      '    <div class="app-row-head">',
+      '      <img class="app-icon" src="' + esc(app.icon) + '" alt="أيقونة ' + esc(app.name) + '">',
+      "      <div>",
+      '        <h3><a href="' + esc(app.page) + '">' + esc(app.name) + "</a></h3>",
+      '        <p class="sub">' + esc(app.tagline) + "</p>",
+      "      </div>",
+      "    </div>",
+      '    <p class="desc">' + esc(app.summary) + "</p>",
+      '    <div class="meta-row">',
+      '      <span class="tag">' + esc(app.platform) + "</span>",
+      '      <span class="tag">' + esc(app.sizeLabel) + "</span>",
+      "    </div>",
+      "  </div>",
+      '  <div class="app-row-actions">',
+      '    <a class="btn btn-primary btn-sm" href="' + esc(app.downloadUrl) + '" download>' + ICON.download + "<span>تحميل APK</span></a>",
+      '    <a class="btn btn-ghost btn-sm" href="' + esc(app.page) + '">التفاصيل</a>',
+      "  </div>",
+      "</article>"
+    ].join("\n");
+  }
+
+  function home() {
+    var chips = SITE.chips
+      .map(function (c) {
+        return '<li class="chip">' + esc(c) + "</li>";
+      })
+      .join("");
+
+    return [
+      "<main>",
+      '  <section class="hero">',
+      '    <div class="wrap">',
+      '      <img class="hero-mark" src="assets/img/logo.png" alt="">',
+      "      <h1>" + esc(SITE.name) + "</h1>",
+      '      <p class="hero-lead">' + esc(SITE.heroLead) + "</p>",
+      '      <ul class="chips">' + chips + "</ul>",
+      '      <div class="hero-actions">',
+      '        <a class="btn btn-primary" href="#apps">تصفّح التطبيقات' + ICON.down + "</a>",
+      "      </div>",
+      "    </div>",
+      "  </section>",
+      '  <section class="section" id="apps">',
+      '    <div class="wrap">',
+      '      <div class="section-head">',
+      "        <h2>التطبيقات</h2>",
+      "        <p>كل تطبيق ليه صفحة فيها اللقطات وزرار التحميل.</p>",
+      "      </div>",
+      '      <div class="app-list">' + APPS.map(appRow).join("\n") + "</div>",
+      "    </div>",
+      "  </section>",
+      '  <section class="section" id="about">',
+      '    <div class="wrap">',
+      '      <div class="section-head">',
+      "        <h2>عن الموقع</h2>",
+      "      </div>",
+      '      <p class="app-desc">' + esc(SITE.about) + "</p>",
+      "    </div>",
+      "  </section>",
+      "</main>"
+    ].join("\n");
+  }
+
+  /* ---------- app page ---------------------------------------------------- */
+
+  function specs(app) {
+    var rows = [
+      ["المنصة", app.platform],
+      ["الصيغة", app.format],
+      ["الحجم", app.sizeLabel]
+    ];
+    return (
+      '<dl class="specs">' +
+      rows
+        .map(function (r) {
+          return '<div class="spec"><dt>' + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>";
+        })
+        .join("") +
+      "</dl>"
+    );
+  }
+
+  function gallery(app) {
+    if (!app.screenshots || app.screenshots.length < 2) return "";
+    return [
+      '<section class="section" id="screenshots">',
+      '  <div class="wrap">',
+      '    <div class="section-head">',
+      "      <h2>لقطات من التطبيق</h2>",
+      "    </div>",
+      '    <div class="shots">' +
+        app.screenshots
+          .map(function (shot) {
+            return phoneShot(shot, app);
+          })
+          .join("\n") +
+        "</div>",
+      "  </div>",
+      "</section>"
+    ].join("\n");
+  }
+
+  function feedback(app) {
+    var src = "https://tally.so/embed/" + TALLY_FORM_ID + "?" + TALLY_EMBED_QUERY;
+
+    return [
+      '<section class="feedback" id="feedback">',
+      '  <div class="wrap">',
+      '    <div class="feedback-card">',
+      '      <div class="feedback-head">',
+      "        <h2>عندك ملاحظة على التطبيق؟</h2>",
+      '        <p>' + ICON.mail + "<span>اكتبها هنا، الرسالة بتوصل للمطوّر على طول.</span></p>",
+      "      </div>",
+      '      <div class="feedback-embed">',
+      '        <iframe class="tally-embed" data-tally-src="' + esc(src) + '" loading="lazy" width="100%" height="447" frameborder="0" marginheight="0" marginwidth="0" title="' + esc("نموذج ملاحظات " + app.name) + '"></iframe>',
+      '        <div class="feedback-done" hidden>',
+      '          <span class="done-icon">' + ICON.check + "</span>",
+      "          <h3>وصلتنا ملاحظتك</h3>",
+      "          <p>شكرًا، الرسالة وصلت للمطوّر على طول.</p>",
+      "        </div>",
+      "      </div>",
+      "    </div>",
+      "  </div>",
+      "</section>"
+    ].join("\n");
+  }
+
+  function appPage(app) {
+    var visual =
+      app.screenshots && app.screenshots.length
+        ? '<div class="app-visual">' + phoneShot(app.screenshots[0], app) + "</div>"
+        : "";
+
+    return [
+      "<main>",
+      '  <section class="app-hero">',
+      '    <div class="wrap">',
+      '      <a class="back-link" href="index.html#apps">' + ICON.back + "<span>كل التطبيقات</span></a>",
+      '      <div class="app-top">',
+      '        <div class="app-info">',
+      '          <div class="app-head">',
+      '            <img src="' + esc(app.icon) + '" alt="أيقونة ' + esc(app.name) + '">',
+      "            <div>",
+      "              <h1>" + esc(app.name) + "</h1>",
+      '              <p class="tagline">' + esc(app.tagline) + "</p>",
+      "            </div>",
+      "          </div>",
+      '          <p class="app-desc">' + esc(app.description) + "</p>",
+      specs(app),
+      '          <div class="download">',
+      '            <a class="btn btn-primary" href="' + esc(app.downloadUrl) + '" download>' + ICON.download + "<span>" + esc(app.downloadLabel) + "</span></a>",
+      '            <p class="download-note">' + esc(app.downloadNote) + "</p>",
+      "          </div>",
+      '          <div class="note">' + ICON.info + "<span>" + esc(app.installNote) + "</span></div>",
+      "        </div>",
+      visual,
+      "      </div>",
+      "    </div>",
+      "  </section>",
+      gallery(app),
+      feedback(app),
+      "</main>"
+    ].join("\n");
+  }
+
+  function notFound() {
+    return [
+      "<main>",
+      '  <section class="hero">',
+      '    <div class="wrap">',
+      "      <h1>الصفحة مش موجودة</h1>",
+      '      <p class="hero-lead">التطبيق اللي بتدور عليه مش هنا.</p>',
+      '      <div class="hero-actions"><a class="btn btn-primary" href="index.html">رجوع للرئيسية</a></div>',
+      "    </div>",
+      "  </section>",
+      "</main>"
+    ].join("\n");
+  }
+
+  /* ---------- behaviour --------------------------------------------------- */
+
+  function loadTally() {
+    var frames = document.querySelectorAll("iframe[data-tally-src]");
+    if (!frames.length) return;
+
+    function activate() {
+      if (window.Tally && typeof window.Tally.loadEmbeds === "function") {
+        window.Tally.loadEmbeds();
+        return;
+      }
+      /* Fallback: point the iframes at their source ourselves. */
+      Array.prototype.forEach.call(frames, function (frame) {
+        if (!frame.getAttribute("src")) frame.src = frame.getAttribute("data-tally-src");
+      });
+    }
+
+    if (window.Tally) {
+      activate();
+      return;
+    }
+
+    var script = document.createElement("script");
+    script.src = "https://tally.so/widgets/embed.js";
+    script.async = true;
+    script.onload = activate;
+    script.onerror = activate;
+    document.body.appendChild(script);
+  }
+
+  /* Tally posts Tally.FormSubmitted to the page after a successful send, so
+     the card can show its own Arabic confirmation instead of Tally's. */
+  function wireThanks() {
+    var embed = document.querySelector(".feedback-embed");
+    var done = document.querySelector(".feedback-done");
+    if (!embed || !done) return;
+
+    window.addEventListener("message", function (event) {
+      if (event.origin !== "https://tally.so") return;
+      if (typeof event.data !== "string" || event.data.indexOf("Tally.FormSubmitted") === -1) return;
+      embed.classList.add("is-sent");
+      done.hidden = false;
+      done.focus();
+    });
+  }
+
+  function init() {
+    var root = document.getElementById("root");
+    if (!root) return;
+
+    var page = document.body.getAttribute("data-page");
+
+    if (page === "app") {
+      var app = appById(document.body.getAttribute("data-app"));
+      if (!app) {
+        root.innerHTML = header() + notFound() + footer();
+        return;
+      }
+      document.title = app.name + " — " + SITE.name;
+      root.innerHTML = header() + appPage(app) + footer();
+      loadTally();
+      wireThanks();
+      return;
+    }
+
+    root.innerHTML = header() + home() + footer();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

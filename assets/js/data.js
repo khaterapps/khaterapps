@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Khaterapps — site data
+   --------------------------------------------------------------------------
+   Everything the pages show comes from this file.
+
+   To add an app:
+     1. add one entry to APPS below,
+     2. copy an app page (e.g. omar-calculator.html), rename it to match the
+        new entry's "page" value, and change data-app to the new "id",
+     3. drop the icon, the screenshots and the APK into assets/img and the
+        site root.
+
+   To change the feedback form: edit TALLY_FORM_ID (one place only).
+   ========================================================================== */
+
+var SITE = {
+  name: "Khaterapps",
+  owner: "Omar Khater",
+  title: "Khaterapps — تطبيقات أندرويد",
+  description:
+    "تطبيقات أندرويد بعملها بنفسي. كل تطبيق ليه صفحته، والتحميل مباشر بصيغة APK.",
+  heroLead:
+    "تطبيقات أندرويد صغيرة وسريعة، بعملها بنفسي. حمّل التطبيق مباشرة بصيغة APK من غير متجر.",
+  chips: ["تطبيقات أندرويد", "تحميل مباشر APK", "بدون تسجيل"],
+  about:
+    "الموقع ده بيتجمع فيه التطبيقات اللي بعملها. كل تطبيق ليه صفحته لوحده، والتحميل مباشر بصيغة APK من غير متجر. لو حاجة مش شغالة، أو عندك اقتراح لتطبيق جديد، اكتبه في خانة الملاحظات اللي في آخر صفحة أي تطبيق.",
+  tiktok: "https://www.tiktok.com/@omar_kh_014",
+  tiktokLabel: "تيك توك",
+  year: new Date().getFullYear()
+};
+
+/* The feedback form. It is a Tally form: https://tally.so/r/Z9d4DB
+   Used by every app page — to point the site at another form, change the id
+   below and nothing else. */
+var TALLY_FORM_ID = "Z9d4DB";
+
+/* Embed options: no Tally title (the page has its own Arabic heading), no
+   white box behind the form, and the iframe grows with the form. */
+var TALLY_EMBED_QUERY = "alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1";
+
+/* The public link to the same form, if a page ever needs it. */
+var TALLY_FORM_URL = "https://tally.so/r/" + TALLY_FORM_ID;
+
+var APPS = [
+  {
+    id: "omar-calculator",
+    page: "omar-calculator.html",
+    name: "Omar Calculator",
+    tagline: "حاسبة سريعة وبسيطة للجوال",
+    summary:
+      "آلة حاسبة عربية بتصميم داكن، بتفتح على طول وبتشتغل من غير إنترنت.",
+    description:
+      "Omar Calculator آلة حاسبة عربية بتصميم داكن وألوان نيون، بتفتح على طول من غير شاشات زيادة، وبتشتغل من غير إنترنت خالص. وجواها شاشة «تابعنا» توصّلك بحساب المطوّر على تيك توك.",
+    icon: "assets/img/calc-icon.png",
+    platform: "أندرويد",
+    format: "APK",
+    sizeLabel: "7.4 ميجابايت",
+    downloadUrl: "OmarCalculator.apk",
+    downloadLabel: "حمّل التطبيق (APK)",
+    downloadNote: "بيتحمّل ملف واحد، وتثبّته على طول.",
+    installNote:
+      "لو ظهرت رسالة تحذير عند التثبيت، اسمح بـ «تثبيت تطبيقات من مصادر غير معروفة» للمتصفح اللي بتحمّل منه.",
+    screenshots: [
+      {
+        src: "assets/img/calc-splash.jpg",
+        alt: "شاشة البداية في تطبيق Omar Calculator",
+        caption: "شاشة البداية"
+      }
+    ]
+  }
+];
