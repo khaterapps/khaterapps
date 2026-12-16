@@ -5,7 +5,7 @@
 
    To add an app:
      1. add one entry to APPS below,
-     2. copy an app page (e.g. omar-calculator.html), rename it to match the
+     2. copy an app page (e.g. omar-calculator/index.html), rename the folder to match the
         new entry's "page" value, and change data-app to the new "id",
      3. drop the icon, the screenshots and the APK into assets/img and the
         site root.
@@ -44,7 +44,7 @@ var TALLY_FORM_URL = "https://tally.so/r/" + TALLY_FORM_ID;
 var APPS = [
   {
     id: "omar-calculator",
-    page: "omar-calculator.html",
+    page: "omar-calculator/",
     name: "Omar Calculator",
     tagline: "حاسبة سريعة وبسيطة للجوال",
     summary:

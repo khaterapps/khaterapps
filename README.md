@@ -7,7 +7,7 @@
 
 ```
 index.html            الصفحة الرئيسية (قائمة التطبيقات + عن الموقع)
-omar-calculator.html  صفحة تطبيق واحد (شل صغير، المحتوى جاي من data.js)
+omar-calculator/index.html  صفحة تطبيق واحد (شل صغير، المحتوى جاي من data.js)
 thanks.html           صفحة شكر جاهزة (الفورم مش بيستخدمها، بيعرض تأكيده جواه)
 OmarCalculator.apk    ملف التطبيق اللي زرار التحميل بينزّله
 assets/css/style.css  التنسيق المشترك لكل الصفحات
@@ -29,7 +29,7 @@ assets/fonts/         خط Tajawal (مستضاف مع الموقع، مش من �
 
 1. ضيف عنصر واحد في `APPS` جوه `assets/js/data.js` (انسخ عنصر Omar Calculator وغيّر
    القيم: `id`, `page`, `name`, `tagline`, `description`, الأيقونة، الحجم، `downloadUrl`، اللقطات).
-2. انسخ `omar-calculator.html` وسمّيه زي قيمة `page` الجديدة، وغيّر في `data-app`
+2. انسخ `omar-calculator/index.html` وسمّيه زي قيمة `page` الجديدة، وغيّر في `data-app`
    للـ `id` الجديد.
 3. حط أيقونة التطبيق واللقطات في `assets/img`، وملف الـ APK في جذر الموقع.
 
