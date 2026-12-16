@@ -216,11 +216,6 @@
   }
 
   function appPage(app) {
-    var visual =
-      app.screenshots && app.screenshots.length
-        ? '<div class="app-visual">' + phoneShot(app.screenshots[0], app) + "</div>"
-        : "";
-
     return [
       "<main>",
       '  <section class="app-hero">',
@@ -243,7 +238,6 @@
       "          </div>",
       '          <div class="note">' + ICON.info + "<span>" + esc(app.installNote) + "</span></div>",
       "        </div>",
-      visual,
       "      </div>",
       "    </div>",
       "  </section>",

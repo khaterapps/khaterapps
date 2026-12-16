@@ -536,23 +536,9 @@ h3 {
   align-items: center;
 }
 
-@media (min-width: 900px) {
-  .app-top {
-    grid-template-columns: 1.35fr 0.65fr;
-  }
-}
-
 .app-info {
   min-width: 0;
-}
-
-.app-visual {
-  display: flex;
-  justify-content: center;
-}
-
-.app-visual .phone {
-  max-width: 256px;
+  max-width: 720px;
 }
 
 .back-link {
