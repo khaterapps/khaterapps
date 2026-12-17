@@ -1,0 +1,72 @@
+name: Desktop build (Windows)
+
+# Builds the same calculator HTML as a real Windows app.
+# GitHub's machine does the work, so no computer is needed.
+#
+# Run it from the Actions tab ("Run workflow"). The finished file is attached
+# to the release named in RELEASE_TAG below, which is where the site links to.
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "desktop-v*"
+
+permissions:
+  contents: write
+
+env:
+  RELEASE_TAG: desktop-v1.0.3
+  RELEASE_NAME: Omar Calculator 1.0.3 for Windows
+
+jobs:
+  build:
+    name: Windows x64
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri -> target
+
+      - name: Install the Tauri CLI
+        run: npm install --no-audit --no-fund @tauri-apps/cli@^2
+
+      - name: Make the app icons from the site's own icon
+        run: npx tauri icon ../assets/img/calc-icon.png --output src-tauri/icons
+
+      - name: Build the Windows app
+        run: npx tauri build --no-bundle
+
+      - name: Collect the file
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp src-tauri/target/release/omar-calculator.exe dist/OmarCalculator-Windows-x64.exe
+          ls -l dist
+
+      - name: Publish the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "$RELEASE_NAME" \
+              --notes "Omar Calculator 1.0.3 for Windows, the same app as the Android build.
+
+          OmarCalculator-Windows-x64.exe: Windows 10 and 11, 64-bit. One file, nothing to install. It uses the WebView2 runtime that ships with Windows."
+          fi
+          gh release upload "$RELEASE_TAG" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY"
