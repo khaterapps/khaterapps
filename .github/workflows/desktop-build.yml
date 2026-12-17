@@ -45,6 +45,12 @@ jobs:
       - name: Make the app icons from the site's own icon
         run: npx tauri icon ../assets/img/calc-icon.png --output src-tauri/icons
 
+      - name: Put the app in place for the build
+        shell: bash
+        run: |
+          mkdir -p src
+          cp app/index.txt src/index.html
+
       - name: Build the Windows app
         run: npx tauri build --no-bundle
 
