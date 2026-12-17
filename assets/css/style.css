@@ -1004,3 +1004,57 @@ h3 {
     scroll-behavior: auto;
   }
 }
+
+/* ---------- download buttons (one per platform) --------------------------- */
+.download-stack {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.download-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.dl-btn {
+  justify-content: flex-start;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 18px;
+  text-align: right;
+}
+
+.dl-btn .dl-logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+}
+
+.dl-btn .dl-logo svg {
+  width: 26px;
+  height: 26px;
+}
+
+.dl-label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  line-height: 1.25;
+}
+
+.dl-title {
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.dl-sub {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.82;
+}
