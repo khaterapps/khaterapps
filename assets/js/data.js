@@ -52,12 +52,29 @@ var APPS = [
     description:
       "Omar Calculator آلة حاسبة عربية بتصميم داكن وألوان نيون، وبتشتغل من غير إنترنت خالص. وجواها في الإعدادات حسابات المطوّر اللي بتوصّلك بحسابه على تيك توك.",
     icon: "assets/img/calc-icon.png",
-    platform: "أندرويد",
-    format: "APK",
+    platform: "أندرويد · ويندوز",
+    format: "APK · EXE",
     sizeLabel: "7.77 ميجابايت",
+    downloadType: "مباشر، من غير متجر",
     downloadUrl: "OmarCalculator.apk",
     downloadLabel: "حمّل التطبيق (APK)",
-    downloadNote: "بيتحمّل ملف واحد، وتثبّته على طول.",
+    downloadNote: "نسخة الأندرويد ملف APK بيتثبّت على طول. نسخة الويندوز ملف واحد للويندوز 10 و11، 64 بت، بتشغّله من غير تثبيت.",
+    downloads: [
+      {
+        icon: "android",
+        title: "حمّل التطبيق للأندرويد",
+        sub: "APK · 7.77 ميجابايت",
+        url: "OmarCalculator.apk",
+        primary: true,
+        download: true
+      },
+      {
+        icon: "windows",
+        title: "حمّل التطبيق للويندوز",
+        sub: "EXE · 8.4 ميجابايت · ويندوز 10 و11",
+        url: "https://github.com/khaterapps/khaterapps/releases/download/desktop-v1.0.3/OmarCalculator-Windows-x64.exe"
+      }
+    ],
     installNote:
       "لو ظهرت رسالة تحذير عند التثبيت، اسمح بـ «تثبيت تطبيقات من مصادر غير معروفة» للمتصفح اللي بتحمّل منه.",
     screenshots: [

@@ -20,7 +20,11 @@
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>',
     check:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>'
-  };
+,
+    android:
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4483-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993 0 .5511-.4483.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/></svg>',
+    windows:
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>'  };
 
   function esc(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
@@ -155,9 +159,9 @@
 
   function specs(app) {
     var rows = [
-      ["المنصة", app.platform],
-      ["الصيغة", app.format],
-      ["الحجم", app.sizeLabel]
+      ["المنصات", app.platform],
+      ["الصيغ", app.format],
+      ["التحميل", app.downloadType]
     ];
     return (
       '<dl class="specs">' +
@@ -215,6 +219,23 @@
     ].join("\n");
   }
 
+  function downloadButton(item) {
+    var cls = "btn dl-btn " + (item.primary ? "btn-primary" : "btn-ghost");
+    return [
+      '<a class="' + cls + '" href="' + esc(item.url) + '"' + (item.download ? " download" : "") + ' rel="noopener">',
+      '  <span class="dl-logo">' + (ICON[item.icon] || ICON.download) + "</span>",
+      '  <span class="dl-label">',
+      '    <span class="dl-title">' + esc(item.title) + "</span>",
+      '    <span class="dl-sub">' + esc(item.sub) + "</span>",
+      "  </span>",
+      "</a>"
+    ].join("\n");
+  }
+
+  function downloads(app) {
+    return (app.downloads || []).map(downloadButton).join("\n");
+  }
+
   function appPage(app) {
     return [
       "<main>",
@@ -232,8 +253,8 @@
       "          </div>",
       '          <p class="app-desc">' + esc(app.description) + "</p>",
       specs(app),
-      '          <div class="download">',
-      '            <a class="btn btn-primary" href="' + esc(app.downloadUrl) + '" download>' + ICON.download + "<span>" + esc(app.downloadLabel) + "</span></a>",
+      '          <div class="download download-stack">',
+      '            <div class="download-list">' + downloads(app) + "</div>",
       '            <p class="download-note">' + esc(app.downloadNote) + "</p>",
       "          </div>",
       '          <div class="note">' + ICON.info + "<span>" + esc(app.installNote) + "</span></div>",
