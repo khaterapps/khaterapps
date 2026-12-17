@@ -107,7 +107,6 @@
       "    </div>",
       "  </div>",
       '  <div class="app-row-actions">',
-      '    <a class="btn btn-primary btn-sm" href="' + esc(app.downloadUrl) + '" download>' + ICON.download + "<span>تحميل APK</span></a>",
       '    <a class="btn btn-ghost btn-sm" href="' + esc(app.page) + '">التفاصيل</a>',
       "  </div>",
       "</article>"
