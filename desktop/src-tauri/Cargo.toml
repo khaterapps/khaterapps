@@ -1,0 +1,12 @@
+[package]
+name = "omar-calculator"
+version = "1.0.3"
+description = "Omar Calculator - offline Arabic calculator"
+authors = ["Omar Khater"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
