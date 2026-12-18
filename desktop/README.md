@@ -20,7 +20,10 @@ Nothing is built on a computer. The workflow in
 
 ## Updating the app later
 
-Replace `src/index.html` with the new build, bump `version` in
+Replace the app source in `app/index.txt` with the new build, bump `version` in
 `src-tauri/tauri.conf.json` and `Cargo.toml`, change `RELEASE_TAG` in the
-workflow, then run it again. The site's download button points at the release
-tag, so the download page keeps working.
+workflow, then run it again.
+
+The download site does not offer the Windows file yet: the app has not been
+launched on a Windows machine, so the page only offers the Android APK. The
+release stays here, and the site can link it whenever that is wanted.
