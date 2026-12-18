@@ -107,7 +107,7 @@
       "    </div>",
       "  </div>",
       '  <div class="app-row-actions">',
-      '    <a class="btn btn-ghost btn-sm" href="' + esc(app.page) + '">التفاصيل</a>',
+      '    <a class="btn btn-primary btn-sm" href="' + esc(app.page) + '">التفاصيل</a>',
       "  </div>",
       "</article>"
     ].join("\n");
