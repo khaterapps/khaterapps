@@ -1058,3 +1058,114 @@ h3 {
   font-weight: 500;
   opacity: 0.82;
 }
+
+/* ---------- New-app treatment: glowing «التفاصيل» button + soon panel ----- */
+.btn-glow {
+  position: relative;
+  isolation: isolate;
+  border-color: rgba(165, 180, 252, 0.5);
+  color: #fff;
+  animation: btn-glow 3.4s ease-in-out infinite;
+}
+
+.btn-glow::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.9), rgba(139, 92, 246, 0.9));
+  filter: blur(10px);
+  opacity: 0.5;
+  animation: btn-halo 3.4s ease-in-out infinite;
+}
+
+.btn-glow:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px rgba(199, 210, 254, 0.62),
+    0 22px 40px -14px rgba(99, 102, 241, 1), 0 0 32px rgba(34, 211, 238, 0.6);
+}
+
+@keyframes btn-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px rgba(140, 165, 255, 0.3),
+      0 14px 30px -14px rgba(99, 102, 241, 0.85), 0 0 14px rgba(34, 211, 238, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 1px rgba(165, 180, 252, 0.55),
+      0 18px 36px -14px rgba(99, 102, 241, 1), 0 0 30px rgba(34, 211, 238, 0.62);
+  }
+}
+
+@keyframes btn-halo {
+  0%,
+  100% {
+    opacity: 0.34;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.tag-status {
+  color: #d9f8ff;
+  background: rgba(34, 211, 238, 0.14);
+  border-color: rgba(34, 211, 238, 0.4);
+}
+
+.soon {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  max-width: 400px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 1px dashed rgba(140, 165, 255, 0.34);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.soon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #d9f8ff;
+  background: rgba(34, 211, 238, 0.14);
+  border: 1px solid rgba(34, 211, 238, 0.4);
+}
+
+.soon-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.9);
+}
+
+.soon-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.soon-sub {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 13.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-glow,
+  .btn-glow::before {
+    animation: none;
+  }
+}

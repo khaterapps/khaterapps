@@ -89,6 +89,12 @@
   /* ---------- home -------------------------------------------------------- */
 
   function appRow(app) {
+    var tags = [];
+    if (app.platform) tags.push('<span class="tag">' + esc(app.platform) + "</span>");
+    if (app.sizeLabel) tags.push('<span class="tag">' + esc(app.sizeLabel) + "</span>");
+    if (app.status) tags.push('<span class="tag tag-status">' + esc(app.status) + "</span>");
+    var btnClass = "btn btn-primary btn-sm" + (app.glow ? " btn-glow" : "");
+
     return [
       '<article class="app-row">',
       '  <div class="app-row-main">',
@@ -100,13 +106,10 @@
       "      </div>",
       "    </div>",
       '    <p class="desc">' + esc(app.summary) + "</p>",
-      '    <div class="meta-row">',
-      '      <span class="tag">' + esc(app.platform) + "</span>",
-      '      <span class="tag">' + esc(app.sizeLabel) + "</span>",
-      "    </div>",
+      '    <div class="meta-row">\n      ' + tags.join("\n      ") + "\n    </div>",
       "  </div>",
       '  <div class="app-row-actions">',
-      '    <a class="btn btn-primary btn-sm" href="' + esc(app.page) + '">التفاصيل</a>',
+      '    <a class="' + btnClass + '" href="' + esc(app.page) + '">التفاصيل</a>',
       "  </div>",
       "</article>"
     ].join("\n");
@@ -159,8 +162,11 @@
     var rows = [
       ["المنصة", app.platform],
       ["الصيغة", app.format],
+      ["الإصدار", app.version],
       ["الحجم", app.sizeLabel]
-    ];
+    ].filter(function (r) {
+      return r[1];
+    });
     return (
       '<dl class="specs">' +
       rows
@@ -234,6 +240,36 @@
     return (app.downloads || []).map(downloadButton).join("\n");
   }
 
+  /* An app whose APK is not published yet gets no button at all — a button
+     that goes nowhere is worse than none. This panel takes its place until
+     the app entry gets a downloads list. */
+  function downloadBlock(app) {
+    if (app.downloads && app.downloads.length) {
+      return [
+        '          <div class="download download-stack">',
+        '            <div class="download-list">' + downloads(app) + "</div>",
+        '            <p class="download-note">' + esc(app.downloadNote) + "</p>",
+        "          </div>"
+      ].join("\n");
+    }
+
+    return [
+      '          <div class="download download-stack">',
+      '            <div class="soon">',
+      '              <span class="soon-badge">' + esc(app.status || "قريب") + "</span>",
+      '              <p class="soon-title">' + esc(app.soonTitle || "التحميل لسه مش جاهز") + "</p>",
+      '              <p class="soon-sub">' + esc(app.soonNote || "") + "</p>",
+      "            </div>",
+      "          </div>"
+    ].join("\n");
+  }
+
+  function appNote(app) {
+    var text = app.installNote || app.note;
+    if (!text) return "";
+    return '          <div class="note">' + ICON.info + "<span>" + esc(text) + "</span></div>";
+  }
+
   function appPage(app) {
     return [
       "<main>",
@@ -251,11 +287,8 @@
       "          </div>",
       '          <p class="app-desc">' + esc(app.description) + "</p>",
       specs(app),
-      '          <div class="download download-stack">',
-      '            <div class="download-list">' + downloads(app) + "</div>",
-      '            <p class="download-note">' + esc(app.downloadNote) + "</p>",
-      "          </div>",
-      '          <div class="note">' + ICON.info + "<span>" + esc(app.installNote) + "</span></div>",
+      downloadBlock(app),
+      appNote(app),
       "        </div>",
       "      </div>",
       "    </div>",

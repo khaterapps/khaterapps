@@ -102,5 +102,42 @@ var APPS = [
         caption: "الإعدادات"
       }
     ]
+  },
+  {
+    id: "cirrus",
+    page: "cirrus/",
+    name: "Cirrus",
+    tagline: "الطقس في لمحة",
+    summary:
+      "بيوريك الطقس الحالي والساعات الجاية و7 أيام، وبيدوّر على أي مدينة، وبيعرض آخر قراءة محفوظة لو النت قطع.",
+    description:
+      "Cirrus تطبيق طقس عربي بسيط: الطقس الحالي، والساعات الـ24 الجاية، وتوقعات 7 أيام، وبحث عن أي مدينة. فيه وضع فاتح ووضع داكن، ولو مفيش إنترنت بيفضل عارض آخر قراءة محفوظة عشان تفضل عارف الجو. البيانات من Open-Meteo من غير حساب ولا مفتاح.",
+    icon: "assets/img/cirrus-icon.png",
+    platform: "أندرويد",
+    format: "APK",
+    version: "1.0.0",
+    status: "قريب",
+    glow: true,
+    soonTitle: "التحميل لسه مش جاهز",
+    soonNote: "أول ما ملف APK يجهز هيظهر هنا زرار تحميل مباشر.",
+    note:
+      "بيشتغل من غير إنترنت على آخر قراءة محفوظة، والبيانات من Open-Meteo.",
+    screenshots: [
+      {
+        src: "assets/img/cirrus-shot-now.jpg",
+        alt: "شاشة الطقس الحالي في تطبيق Cirrus، بنها بالليل",
+        caption: "الطقس الحالي"
+      },
+      {
+        src: "assets/img/cirrus-shot-week.jpg",
+        alt: "الساعات الجاية وتوقعات 7 أيام في تطبيق Cirrus",
+        caption: "الساعات الجاية و7 أيام"
+      },
+      {
+        src: "assets/img/cirrus-shot-home.jpg",
+        alt: "الشاشة الرئيسية لتطبيق Cirrus مع بحث المدن",
+        caption: "بحث المدن"
+      }
+    ]
   }
 ];
