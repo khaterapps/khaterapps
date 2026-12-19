@@ -996,6 +996,22 @@ h3 {
   }
 }
 
+.small-link {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.small-link a {
+  color: #9be9ff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.small-link a:hover {
+  color: #d9f8ff;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

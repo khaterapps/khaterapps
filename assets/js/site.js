@@ -321,6 +321,14 @@
     ].join("\n");
   }
 
+  /* A quiet line under the download block: for an app whose APK is not out
+     yet but whose browser version already runs. */
+  function extraLink(app) {
+    var link = app.smallLink;
+    if (!link) return "";
+    return '\n          <p class="small-link"><a href="' + esc(link.url) + '" target="_blank" rel="noopener">' + esc(link.label) + "</a></p>";
+  }
+
   function appNote(app) {
     var text = app.installNote || app.note;
     if (!text) return "";
@@ -344,7 +352,7 @@
       "          </div>",
       '          <p class="app-desc">' + esc(app.description) + "</p>",
       specs(app),
-      downloadBlock(app),
+      downloadBlock(app) + extraLink(app),
       appNote(app),
       "        </div>",
       "      </div>",
