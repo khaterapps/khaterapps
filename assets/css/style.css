@@ -724,6 +724,44 @@ h3 {
   text-align: center;
 }
 
+/* Landscape shots: games have no portrait mode, so a wide screenshot sits in
+   a screen frame instead of a phone, and the grid gives it room. */
+.shots-landscape {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 470px));
+  max-width: 1000px;
+  margin-inline: auto;
+}
+
+.screen {
+  position: relative;
+  width: 100%;
+  padding: 7px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.04) 42%, rgba(99, 102, 241, 0.35));
+  box-shadow: 0 40px 74px -44px rgba(59, 130, 246, 0.8);
+}
+
+.screen::before {
+  content: "";
+  position: absolute;
+  inset: -14% -12%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(99, 102, 241, 0.3), transparent 72%);
+  filter: blur(8px);
+}
+
+.screen img {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  background: #04060f;
+}
+
+.shot-wide {
+  width: 100%;
+}
+
 /* ---------- Feedback ------------------------------------------------------ */
 .feedback {
   padding: clamp(34px, 6vw, 64px) 0 clamp(46px, 7vw, 84px);

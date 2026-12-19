@@ -76,7 +76,20 @@
     ].join("\n");
   }
 
+  /* Games are landscape-only: a wide shot gets a screen frame, not a phone. */
+  function wideShot(shot, app) {
+    return [
+      '<figure class="shot shot-wide">',
+      '  <div class="screen">',
+      '    <img src="' + esc(shot.src) + '" alt="' + esc(shot.alt || app.name) + '" loading="lazy">',
+      "  </div>",
+      shot.caption ? "<figcaption>" + esc(shot.caption) + "</figcaption>" : "",
+      "</figure>"
+    ].join("\n");
+  }
+
   function phoneShot(shot, app) {
+    if (shot.wide) return wideShot(shot, app);
     return [
       '<figure class="shot">',
       '  <div class="phone">',
@@ -236,13 +249,16 @@
 
   function gallery(app) {
     if (!app.screenshots || !app.screenshots.length) return "";
+    var wide = app.screenshots.some(function (shot) {
+      return shot.wide;
+    });
     return [
       '<section class="section" id="screenshots">',
       '  <div class="wrap">',
       '    <div class="section-head">',
       "      <h2>" + (app.kind === "game" ? "لقطات من اللعبة" : "لقطات من التطبيق") + "</h2>",
       "    </div>",
-      '    <div class="shots">' +
+      '    <div class="shots' + (wide ? " shots-landscape" : "") + '">' +
         app.screenshots
           .map(function (shot) {
             return phoneShot(shot, app);

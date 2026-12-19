@@ -166,14 +166,16 @@ var APPS = [
     note: "اللعب محتاج حساب، ونتيجتك بتتحفظ وتظهر في المتصدرين.",
     screenshots: [
       {
-        src: "assets/img/zone-zero-home.jpg",
-        alt: "الشاشة الرئيسية للعبة ZONE ZERO وفيها قايمة اللعب والحساب والإعدادات",
-        caption: "الشاشة الرئيسية"
+        src: "assets/img/zone-zero-menu.jpg",
+        alt: "الشاشة الرئيسية للعبة ZONE ZERO بالعرض، وفيها اللعب والحساب والإعدادات والعب أونلاين",
+        caption: "الشاشة الرئيسية",
+        wide: true
       },
       {
         src: "assets/img/zone-zero-settings.jpg",
-        alt: "شاشة الإعدادات في ZONE ZERO وفيها الإصدار وحسابات المطور",
-        caption: "الإعدادات"
+        alt: "شاشة الإعدادات في ZONE ZERO بالعرض، وفيها الصوت وتسجيل الخروج وحسابات المطور",
+        caption: "الإعدادات",
+        wide: true
       }
     ]
   }
