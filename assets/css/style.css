@@ -365,6 +365,10 @@ h3 {
 }
 
 /* ---------- Sections ------------------------------------------------------ */
+.section[id] {
+  scroll-margin-top: calc(var(--header-h) + 18px);
+}
+
 .section {
   padding: clamp(30px, 5vw, 56px) 0;
 }
