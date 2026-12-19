@@ -19,7 +19,9 @@
     mail:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>',
     check:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>'
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>',
+    play:
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.4a1 1 0 0 1 1.53-.85l10.2 6.6a1 1 0 0 1 0 1.7l-10.2 6.6A1 1 0 0 1 8 18.6Z"/></svg>'
 ,
     android:
       '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4483-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993 0 .5511-.4483.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/></svg>'
@@ -115,6 +117,68 @@
     ].join("\n");
   }
 
+  function tabKinds() {
+    return [
+      { kind: "app", label: "التطبيقات" },
+      { kind: "game", label: "الألعاب" }
+    ]
+      .map(function (k) {
+        k.apps = APPS.filter(function (a) {
+          return (a.kind || "app") === k.kind;
+        });
+        return k;
+      })
+      .filter(function (k) {
+        return k.apps.length;
+      });
+  }
+
+  /* Two clear sections above the cards: apps and games. The cards themselves
+     are the same rows either way. */
+  function appsSection() {
+    var kinds = tabKinds();
+    if (!kinds.length) return "";
+
+    var head = [
+      '  <section class="section" id="apps">',
+      '    <div class="wrap">',
+      '      <div class="section-head">',
+      "        <h2>التطبيقات والألعاب</h2>",
+      "        <p>اختار القسم، وكل تطبيق أو لعبة ليها صفحتها.</p>",
+      "      </div>"
+    ];
+
+    var body;
+    if (kinds.length === 1) {
+      body = ['      <div class="app-list">' + kinds[0].apps.map(appRow).join("\n") + "</div>"];
+    } else {
+      body = [
+        '      <div class="tabs" role="tablist" aria-label="التطبيقات والألعاب">',
+        kinds
+          .map(function (k, i) {
+            return (
+              '        <button class="tab' + (i === 0 ? " is-active" : "") + '" type="button" role="tab" aria-selected="' + (i === 0 ? "true" : "false") + '" data-kind="' + k.kind + '">' +
+              "<span>" + esc(k.label) + "</span>" +
+              '<span class="tab-count">' + k.apps.length + "</span>" +
+              "</button>"
+            );
+          })
+          .join("\n"),
+        "      </div>"
+      ].concat(
+        kinds.map(function (k, i) {
+          return (
+            '      <div class="app-list app-panel" role="tabpanel" data-kind="' + k.kind + '"' + (i === 0 ? "" : " hidden") + ">\n" +
+            k.apps.map(appRow).join("\n") +
+            "\n      </div>"
+          );
+        })
+      );
+    }
+
+    return head.concat(body).concat(["    </div>", "  </section>"]).join("\n");
+  }
+
   function home() {
     var chips = SITE.chips
       .map(function (c) {
@@ -135,15 +199,7 @@
       "      </div>",
       "    </div>",
       "  </section>",
-      '  <section class="section" id="apps">',
-      '    <div class="wrap">',
-      '      <div class="section-head">',
-      "        <h2>التطبيقات</h2>",
-      "        <p>كل تطبيق ليه صفحة فيها اللقطات وزرار التحميل.</p>",
-      "      </div>",
-      '      <div class="app-list">' + APPS.map(appRow).join("\n") + "</div>",
-      "    </div>",
-      "  </section>",
+      appsSection(),
       '  <section class="section" id="about">',
       '    <div class="wrap">',
       '      <div class="section-head">',
@@ -159,7 +215,7 @@
   /* ---------- app page ---------------------------------------------------- */
 
   function specs(app) {
-    var rows = [
+    var rows = app.specs || [
       ["المنصة", app.platform],
       ["الصيغة", app.format],
       ["الإصدار", app.version],
@@ -179,12 +235,12 @@
   }
 
   function gallery(app) {
-    if (!app.screenshots || app.screenshots.length < 2) return "";
+    if (!app.screenshots || !app.screenshots.length) return "";
     return [
       '<section class="section" id="screenshots">',
       '  <div class="wrap">',
       '    <div class="section-head">',
-      "      <h2>لقطات من التطبيق</h2>",
+      "      <h2>" + (app.kind === "game" ? "لقطات من اللعبة" : "لقطات من التطبيق") + "</h2>",
       "    </div>",
       '    <div class="shots">' +
         app.screenshots
@@ -206,7 +262,7 @@
       '  <div class="wrap">',
       '    <div class="feedback-card">',
       '      <div class="feedback-head">',
-      "        <h2>عندك ملاحظة على التطبيق؟</h2>",
+      "        <h2>" + (app.kind === "game" ? "عندك ملاحظة على اللعبة؟" : "عندك ملاحظة على التطبيق؟") + "</h2>",
       '        <p>' + ICON.mail + "<span>اكتبها هنا، الرسالة بتوصل للمطوّر على طول.</span></p>",
       "      </div>",
       '      <div class="feedback-embed">',
@@ -226,7 +282,7 @@
   function downloadButton(item) {
     var cls = "btn dl-btn " + (item.primary ? "btn-primary" : "btn-ghost");
     return [
-      '<a class="' + cls + '" href="' + esc(item.url) + '"' + (item.download ? " download" : "") + ' rel="noopener">',
+      '<a class="' + cls + '" href="' + esc(item.url) + '"' + (item.download ? " download" : "") + (item.external ? ' target="_blank"' : "") + ' rel="noopener">',
       '  <span class="dl-logo">' + (ICON[item.icon] || ICON.download) + "</span>",
       '  <span class="dl-label">',
       '    <span class="dl-title">' + esc(item.title) + "</span>",
@@ -237,14 +293,15 @@
   }
 
   function downloads(app) {
-    return (app.downloads || []).map(downloadButton).join("\n");
+    return (app.actions || app.downloads || []).map(downloadButton).join("\n");
   }
 
   /* An app whose APK is not published yet gets no button at all — a button
      that goes nowhere is worse than none. This panel takes its place until
      the app entry gets a downloads list. */
   function downloadBlock(app) {
-    if (app.downloads && app.downloads.length) {
+    var list = app.actions || app.downloads;
+    if (list && list.length) {
       return [
         '          <div class="download download-stack">',
         '            <div class="download-list">' + downloads(app) + "</div>",
@@ -275,7 +332,7 @@
       "<main>",
       '  <section class="app-hero">',
       '    <div class="wrap">',
-      '      <a class="back-link" href="index.html#apps">' + ICON.back + "<span>كل التطبيقات</span></a>",
+      '      <a class="back-link" href="index.html#apps">' + ICON.back + "<span>" + (app.kind === "game" ? "كل التطبيقات والألعاب" : "كل التطبيقات") + "</span></a>",
       '      <div class="app-top">',
       '        <div class="app-info">',
       '          <div class="app-head">',
@@ -314,6 +371,37 @@
   }
 
   /* ---------- behaviour --------------------------------------------------- */
+
+  function wireTabs() {
+    var tabs = document.querySelectorAll(".tab");
+    var panels = document.querySelectorAll(".app-panel");
+    if (!tabs.length || !panels.length) return;
+
+    function select(kind) {
+      Array.prototype.forEach.call(tabs, function (tab) {
+        var on = tab.getAttribute("data-kind") === kind;
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+        tab.classList.toggle("is-active", on);
+      });
+      Array.prototype.forEach.call(panels, function (panel) {
+        panel.hidden = panel.getAttribute("data-kind") !== kind;
+      });
+    }
+
+    Array.prototype.forEach.call(tabs, function (tab, index) {
+      tab.addEventListener("click", function () {
+        select(tab.getAttribute("data-kind"));
+      });
+      tab.addEventListener("keydown", function (event) {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        var step = event.key === "ArrowRight" ? 1 : -1;
+        var next = tabs[(index + step + tabs.length) % tabs.length];
+        next.focus();
+        select(next.getAttribute("data-kind"));
+      });
+    });
+  }
 
   function loadTally() {
     var frames = document.querySelectorAll("iframe[data-tally-src]");
@@ -379,6 +467,7 @@
     }
 
     root.innerHTML = header() + home() + footer();
+    wireTabs();
   }
 
   if (document.readyState === "loading") {

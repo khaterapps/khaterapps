@@ -1169,3 +1169,75 @@ h3 {
     animation: none;
   }
 }
+
+/* ---------- Apps / games tabs --------------------------------------------- */
+.tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 6px;
+  margin-bottom: 22px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.tab:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.tab.is-active {
+  color: #fff;
+  background: var(--grad);
+  border-color: rgba(165, 180, 252, 0.45);
+  box-shadow: 0 14px 30px -14px rgba(99, 102, 241, 0.95),
+    0 0 18px rgba(34, 211, 238, 0.35);
+}
+
+.tab-count {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tab.is-active .tab-count {
+  background: rgba(4, 6, 15, 0.3);
+}
+
+.app-panel[hidden] {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .tabs {
+    display: flex;
+    width: 100%;
+  }
+
+  .tab {
+    flex: 1;
+    justify-content: center;
+    padding: 12px 12px;
+    font-size: 14.5px;
+  }
+}
