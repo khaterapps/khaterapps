@@ -56,7 +56,7 @@ var APPS = [
     platform: "أندرويد",
     format: "APK",
     sizeLabel: "7.82 ميجابايت",
-    downloadUrl: "OmarCalculator.apk",
+    downloadUrl: "https://khaterapps-stats.khaterapps-eg.workers.dev/dl/omar-calculator",
     downloadLabel: "حمّل التطبيق (APK)",
     downloadNote: "بيتحمّل ملف واحد، وتثبّته على طول.",
     downloads: [
@@ -64,7 +64,7 @@ var APPS = [
         icon: "android",
         title: "حمّل التطبيق للأندرويد",
         sub: "APK · 7.82 ميجابايت",
-        url: "OmarCalculator.apk",
+        url: "https://khaterapps-stats.khaterapps-eg.workers.dev/dl/omar-calculator",
         primary: true,
         download: true
       }
@@ -159,10 +159,6 @@ var APPS = [
     glow: true,
     soonTitle: "اللعبة لسه مش جاهزة للتحميل",
     soonNote: "أول ما ملف APK يجهز هيظهر هنا زرار تحميل مباشر.",
-    smallLink: {
-      label: "أو جرّبها دلوقتي في المتصفح",
-      url: "https://zone-zero.khaterapps-eg.workers.dev/"
-    },
     note: "اللعب محتاج حساب، ونتيجتك بتتحفظ وتظهر في المتصدرين.",
     screenshots: [
       {
