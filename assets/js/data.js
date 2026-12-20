@@ -117,11 +117,22 @@ var APPS = [
     icon: "assets/img/cirrus-icon.png",
     platform: "أندرويد",
     format: "APK",
-    version: "1.0.0",
-    status: "قريب",
+    version: "1.0.1",
+    sizeLabel: "6.46 ميجابايت",
+    downloadUrl: "Cirrus.apk",
+    downloadLabel: "حمّل التطبيق (APK)",
+    downloadNote: "بيتحمّل ملف واحد، وتثبّته على طول.",
+    downloads: [
+      {
+        icon: "android",
+        title: "حمّل التطبيق للأندرويد",
+        sub: "APK · 6.46 ميجابايت",
+        url: "Cirrus.apk",
+        primary: true,
+        download: true
+      }
+    ],
     glow: true,
-    soonTitle: "التحميل لسه مش جاهز",
-    soonNote: "أول ما ملف APK يجهز هيظهر هنا زرار تحميل مباشر.",
     note:
       "بيشتغل من غير إنترنت على آخر قراءة محفوظة، والبيانات من Open-Meteo.",
     screenshots: [
