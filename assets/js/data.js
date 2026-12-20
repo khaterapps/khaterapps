@@ -55,7 +55,7 @@ var APPS = [
     icon: "assets/img/calc-icon.png",
     platform: "أندرويد",
     format: "APK",
-    sizeLabel: "7.77 ميجابايت",
+    sizeLabel: "7.82 ميجابايت",
     downloadUrl: "OmarCalculator.apk",
     downloadLabel: "حمّل التطبيق (APK)",
     downloadNote: "بيتحمّل ملف واحد، وتثبّته على طول.",
@@ -63,7 +63,7 @@ var APPS = [
       {
         icon: "android",
         title: "حمّل التطبيق للأندرويد",
-        sub: "APK · 7.77 ميجابايت",
+        sub: "APK · 7.82 ميجابايت",
         url: "OmarCalculator.apk",
         primary: true,
         download: true
