@@ -271,7 +271,17 @@
   }
 
   function feedback(app) {
-    var src = "https://tally.so/embed/" + TALLY_FORM_ID + "?" + TALLY_EMBED_QUERY;
+    /* The Tally form has one hidden field, named «الصفحة». Passing it in the
+       embed URL records which app page a response came from. */
+    var src =
+      "https://tally.so/embed/" +
+      TALLY_FORM_ID +
+      "?" +
+      TALLY_EMBED_QUERY +
+      "&" +
+      encodeURIComponent("الصفحة") +
+      "=" +
+      encodeURIComponent(app.id);
 
     return [
       '<section class="feedback" id="feedback">',
