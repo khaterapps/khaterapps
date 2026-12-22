@@ -119,7 +119,7 @@ var APPS = [
     format: "APK",
     version: "1.0.1",
     sizeLabel: "6.46 ميجابايت",
-    downloadUrl: "Cirrus.apk",
+    downloadUrl: "https://khaterapps-stats.khaterapps-eg.workers.dev/dl/cirrus",
     downloadLabel: "حمّل التطبيق (APK)",
     downloadNote: "بيتحمّل ملف واحد، وتثبّته على طول.",
     downloads: [
@@ -127,7 +127,7 @@ var APPS = [
         icon: "android",
         title: "حمّل التطبيق للأندرويد",
         sub: "APK · 6.46 ميجابايت",
-        url: "Cirrus.apk",
+        url: "https://khaterapps-stats.khaterapps-eg.workers.dev/dl/cirrus",
         primary: true,
         download: true
       }
