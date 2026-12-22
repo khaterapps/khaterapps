@@ -131,6 +131,16 @@ body {
   overflow-x: hidden;
 }
 
+/* The portrait screenshots on the app pages carry a soft halo
+   (.phone::before) whose box is wider than the phone itself. On a narrow
+   screen that box makes the document wider than the viewport, and because
+   the site is in RTL the whole page then shifts sideways with a strip cut
+   at the edge. Clipping the page content at the viewport edge stops that;
+   the glow itself fades out well before the edge, so it looks the same. */
+main {
+  overflow-x: clip;
+}
+
 /* ambient light */
 body::before {
   content: "";

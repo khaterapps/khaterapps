@@ -15,16 +15,6 @@
   <link rel="preload" href="assets/fonts/tajawal-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/tajawal-arabic-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
-  <style>
-    /* The portrait screenshots below carry a soft halo (style.css: .phone::before)
-       that reaches about 10px past the screen edge. Without this the page is
-       wider than the phone: in RTL the whole page gets shifted sideways and the
-       right edge is cut, which shows as a dark empty strip on both sides.
-       Clipping the overflow keeps the page exactly as wide as the screen. */
-    main {
-      overflow-x: clip;
-    }
-  </style>
 </head>
 <body data-page="app" data-app="maro">
   <div id="root"></div>
