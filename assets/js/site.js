@@ -21,7 +21,9 @@
     check:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>',
     play:
-      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.4a1 1 0 0 1 1.53-.85l10.2 6.6a1 1 0 0 1 0 1.7l-10.2 6.6A1 1 0 0 1 8 18.6Z"/></svg>'
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.4a1 1 0 0 1 1.53-.85l10.2 6.6a1 1 0 0 1 0 1.7l-10.2 6.6A1 1 0 0 1 8 18.6Z"/></svg>',
+    external:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16 16 8"/><path d="M9 8h7v7"/></svg>'
 ,
     android:
       '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4483-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993 0 .5511-.4483.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/></svg>'
@@ -270,6 +272,39 @@
     ].join("\n");
   }
 
+  /* Developer accounts: the real TikTok accounts behind the app. Only apps
+     that list them in data.js get this section, so the other pages stay as
+     they are until they do too. */
+  function devAccounts(app) {
+    if (!app.accounts || !app.accounts.length) return "";
+    return [
+      '<section class="section" id="accounts">',
+      '  <div class="wrap">',
+      '    <div class="section-head">',
+      "      <h2>حسابات المطور</h2>",
+      "      <p>التطبيق ده من Khaterapps، ودي الحسابات الرسمية اللي بننشر عليها.</p>",
+      "    </div>",
+      '    <div class="accounts">' +
+        app.accounts
+          .map(function (acc) {
+            return [
+              '<a class="account" href="' + esc(acc.url) + '" target="_blank" rel="noopener">',
+              '  <img class="account-avatar" src="' + esc(acc.avatar) + '" alt="صورة حساب ' + esc(acc.name) + '">',
+              '  <span class="account-text">',
+              '    <span class="account-name">' + esc(acc.name) + "</span>",
+              '    <span class="account-handle">@' + esc(acc.handle) + "</span>",
+              "  </span>",
+              '  <span class="account-arrow">' + ICON.external + "</span>",
+              "</a>"
+            ].join("\n");
+          })
+          .join("\n") +
+        "</div>",
+      "  </div>",
+      "</section>"
+    ].join("\n");
+  }
+
   function feedback(app) {
     /* The Tally form has one hidden field, named «الصفحة». Passing it in the
        embed URL records which app page a response came from. */
@@ -385,6 +420,7 @@
       "    </div>",
       "  </section>",
       gallery(app),
+      devAccounts(app),
       feedback(app),
       "</main>"
     ].join("\n");

@@ -207,6 +207,20 @@ var APPS = [
       ["الأوضاع", "الساعة · ساعة الإيقاف · المؤقت"],
       ["الشاشة", "طولي وبالعرض"]
     ],
+    accounts: [
+      {
+        name: "Omar Khater",
+        handle: "omar_kh_014",
+        avatar: "assets/img/omar-avatar.jpg",
+        url: "https://www.tiktok.com/@omar_kh_014"
+      },
+      {
+        name: "Khater Apps",
+        handle: "khaterapps",
+        avatar: "assets/img/khaterapps-avatar.png",
+        url: "https://www.tiktok.com/@khaterapps"
+      }
+    ],
     soonTitle: "ملف التحميل لسه مش جاهز",
     soonNote: "أول ما تبني ملف الـAPK هيظهر هنا زرار تحميل مباشر.",
     note: "ساعة الإيقاف بالساعة والدقيقة والثانية، واللفات بتتحفظ بنفس الشكل عشان تقدر تقارنها بالوقت الكلي.",
