@@ -202,7 +202,7 @@ var APPS = [
     format: "APK",
     version: "1.0.1",
     sizeLabel: "149 كيلوبايت",
-    downloadUrl: "Tempo.apk",
+    downloadUrl: "https://khaterapps-stats.khaterapps-eg.workers.dev/dl/tempo",
     downloadLabel: "حمّل التطبيق (APK)",
     downloadNote: "بيتحمّل ملف واحد، وتثبّته على طول.",
     downloads: [
@@ -210,7 +210,7 @@ var APPS = [
         icon: "android",
         title: "حمّل التطبيق للأندرويد",
         sub: "APK · 149 كيلوبايت",
-        url: "Tempo.apk",
+        url: "https://khaterapps-stats.khaterapps-eg.workers.dev/dl/tempo",
         primary: true,
         download: true
       }
